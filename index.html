@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-  :root{--bg:#f4f6fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--acc:#1240e0;--line:#e2e8f0;--ok:#059669;--warn:#d97706;--neg:#dc2626}
+  :root{--bg:#f4f6fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--acc:#1240e0;--line:#e2e8f0;--ok:#059669;--warn:#d97706;--neg:#dc2626;--zone:#eef2ff}
   *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,sans-serif}
   body{margin:0;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
   aside{width:240px;background:#0f172a;color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
@@ -15,7 +15,7 @@
   aside small{display:block;font-size:12px;color:#94a3b8;font-weight:400}
   aside a{color:#cbd5e1;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;display:block}
   aside a.on,aside a:hover{background:#1e293b;color:#fff}
-  main{flex:1;padding:24px;max-width:1320px;width:100%;overflow-x:hidden}
+  main{flex:1;padding:24px;max-width:1360px;width:100%;overflow-x:hidden}
   h1{margin:0 0 16px;font-size:24px}
   h3{margin:0 0 12px;font-size:16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px #0000000a}
@@ -23,25 +23,34 @@
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
   .kpi span{font-size:12.5px;color:var(--mut);font-weight:600}
   .kpi b{font-size:24px;display:block;margin-top:4px;font-variant-numeric:tabular-nums}
-  .btn{background:var(--acc);color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:600;font-size:13.5px;cursor:pointer}
+  .btn{background:var(--acc);color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
   .btn:hover{filter:brightness(1.08)}
   .btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
   .btn.dng{background:var(--neg)}
   .btn.ok{background:var(--ok)}
-  .btn.sm{padding:6px 10px;font-size:12.5px}
-  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px}
+  .btn.warn{background:var(--warn)}
+  .btn.sm{padding:5px 10px;font-size:12.5px}
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:10px}
   label{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:4px}
-  input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
+  input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
   table{width:100%;border-collapse:collapse;font-size:13.5px}
-  th{text-align:left;color:var(--mut);font-size:12px;padding:8px;border-bottom:1px solid var(--line)}
-  td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{text-align:left;color:var(--mut);font-size:12px;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
   .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .b{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:600}
-  .b.ok{background:#d1fae5;color:#065f46}.b.warn{background:#fef3c7;color:#92400e}.b.neg{background:#fee2e2;color:#991b1b}.b.mut{background:#e2e8f0;color:#475569}
+  .b{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .b.ok{background:#d1fae5;color:#065f46}.b.warn{background:#fef3c7;color:#92400e}.b.neg{background:#fee2e2;color:#991b1b}.b.mut{background:#e2e8f0;color:#475569}.b.pos{background:#dbeafe;color:#1e40af;font-size:12.5px;padding:3px 10px}
   #map{height:440px;border-radius:10px}
   .hide{display:none!important}
   .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .norma{background:var(--zone);border:1px solid #c7d2fe;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .norma-diag{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+  .diag-box{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;text-align:center}
+  .diag-box small{display:block;font-size:11px;color:var(--mut);margin-bottom:4px;font-weight:600}
+  .cells{display:inline-grid;gap:3px}
+  .cell{width:26px;height:22px;background:#1240e0;color:#fff;font-weight:700;font-size:12px;border-radius:4px;display:grid;place-items:center}
+  .add-panel{background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px;padding:12px;margin-top:12px}
   .toast{position:fixed;bottom:20px;right:20px;background:#0f172a;color:#fff;padding:12px 16px;border-radius:10px;font-size:13.5px;z-index:99;box-shadow:0 8px 24px #0004}
+  .scroll{overflow-x:auto}
   @media(max-width:820px){body{flex-direction:column}aside{width:100%;flex-direction:row;overflow-x:auto;padding:10px}aside h2{display:none}aside a{white-space:nowrap}main{padding:14px}}
 </style>
 </head>
@@ -80,7 +89,7 @@
     <div class="card">
       <h3>+ Nueva Pared Agrupada</h3>
       <div class="row">
-        <div><label>Código Pared *</label><input id="pCod" placeholder="Ej: PAR-001"></div>
+        <div><label>Código Pared *</label><input id="pCod" placeholder="Ej: PAR-018"></div>
         <div><label>Dirección / Ubicación *</label><input id="pDir" placeholder="Ej: Av. Entre Ríos e/ 20 de Febrero y Balcarce"></div>
         <div><label>Barrio / Zona</label><input id="pBar" placeholder="Centro"></div>
       </div>
@@ -93,7 +102,7 @@
       <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer"><input id="pHip" type="checkbox" style="width:auto"> Habilitar 1 Hiperséxtuple (ocupa posiciones 1 y 2)</label>
       <button class="btn" onclick="crearPared()">Guardar Pared y Generar Soportes</button>
     </div>
-    <div class="card"><table><thead><tr><th>Código</th><th>Dirección</th><th>Zona</th><th class="n">Posiciones</th><th class="n">Calidad</th></tr></thead><tbody id="tbParedes"></tbody></table></div>
+    <div class="card scroll"><table><thead><tr><th>Código</th><th>Dirección</th><th>Zona</th><th class="n">Posiciones</th><th class="n">Calidad</th></tr></thead><tbody id="tbParedes"></tbody></table></div>
   </section>
 
   <!-- MAPA -->
@@ -102,11 +111,37 @@
     <div class="card"><div id="map"></div></div>
   </section>
 
-  <!-- CAMPAÑAS -->
+  <!-- CAMPAÑAS (ARMADOR EDITABLE + EXCEL + IMPRESIÓN COLOCADOR) -->
   <section id="v-campanas" class="hide">
-    <h1>Armador de Campañas (Máxima Diversidad de Paredes)</h1>
+    <div class="bar"><h1>Armador de Campañas y Orden de Fijación</h1><button class="btn sec sm" onclick="limpiarEditorCampana()">+ Nueva Campaña en Blanco</button></div>
+
+    <div class="norma">
+      <div style="flex:1;min-width:240px">
+        <b style="color:#1e3a8a;font-size:13.5px">📏 NORMA DE NUMERACIÓN PARA COLOCADORES (PARADO DE FRENTE A LA PARED):</b><br>
+        • <b>De izquierda a derecha:</b> el <b>1</b> es siempre el de más a la izquierda.<br>
+        • <b>Si hay uno encima del otro:</b> el <b>1</b> es el de <b>ABAJO</b>, el <b>2</b> es el de <b>ARRIBA</b> (siempre de abajo hacia arriba).
+      </div>
+      <div class="norma-diag">
+        <div class="diag-box">
+          <small>Horizontal (en fila)</small>
+          <div class="cells" style="grid-template-columns:repeat(3,26px)"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div></div>
+        </div>
+        <div class="diag-box">
+          <small>Apilados (2 pisos)</small>
+          <div class="cells" style="grid-template-columns:26px"><div class="cell">2</div><div class="cell">1</div></div>
+        </div>
+        <div class="diag-box">
+          <small>Combinado (izq→der, abajo→arriba)</small>
+          <div class="cells" style="grid-template-columns:repeat(2,26px)"><div class="cell">2</div><div class="cell">4</div><div class="cell">1</div><div class="cell">3</div></div>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
-      <h3>Paso 1 y 2: Armar Propuesta Automática</h3>
+      <div class="bar" style="margin-bottom:8px">
+        <h3 style="margin:0" id="edTitle">1. Datos del Pedido y Propuesta Base</h3>
+        <span id="edBadge" class="b mut hide">Editando propuesta</span>
+      </div>
       <div class="row">
         <div><label>Cliente *</label><input id="cCli" placeholder="Ej: Frávega"></div>
         <div><label>Nombre de Campaña *</label><input id="cNom" placeholder="Ej: Verano 2027"></div>
@@ -115,15 +150,69 @@
       <div class="row">
         <div><label>Fecha Inicio *</label><input id="cIni" type="date"></div>
         <div><label>Fecha Fin *</label><input id="cFin" type="date"></div>
-        <div><label>Cant. Séxtuples</label><input id="cSxt" type="number" value="4" min="0"></div>
-        <div><label>Cant. Hiperséxtuples</label><input id="cHip" type="number" value="0" min="0"></div>
+        <div><label>Cant. Séxtuples pedidos</label><input id="cSxt" type="number" value="6" min="0"></div>
+        <div><label>Cant. Hiperséxtuples pedidos</label><input id="cHip" type="number" value="0" min="0"></div>
       </div>
-      <button class="btn" onclick="armarPropuesta()">Calcular Disponibilidad y Proponer</button>
-      <div id="propBox" class="hide" style="margin-top:14px;padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:8px"></div>
+      <div style="margin-bottom:10px">
+        <label>Nota general para el colocador / campaña (aparece en la hoja de impresión)</label>
+        <input id="cNotaGen" placeholder="Ej: Pegar afiche fondo azul. Sacar foto general de la pared y foto de cerca por cartel.">
+      </div>
+      <div class="bar" style="justify-content:flex-start">
+        <button class="btn" onclick="armarPropuesta()">⚡ Generar Propuesta Automática (Base)</button>
+        <button class="btn sec" onclick="abrirEditorManual()">✏️ Armar / Editar Puntos a Mano</button>
+      </div>
+
+      <!-- EDITOR MANUAL DE LA PROPUESTA -->
+      <div id="propEditor" class="hide" style="margin-top:16px;border-top:2px solid var(--line);padding-top:14px">
+        <div class="bar">
+          <div>
+            <b style="font-size:15px">2. Puntos Seleccionados (Editable a mano)</b>
+            <div id="propContadores" style="font-size:13px;color:var(--mut);margin-top:2px"></div>
+          </div>
+          <div class="bar" style="margin:0">
+            <button class="btn sec sm" onclick="exportarExcelActual()">📊 Bajar Excel (Direcciones)</button>
+            <button class="btn warn sm" onclick="imprimirOrdenActual()">🖨️ Imprimir / PDF Colocador</button>
+            <button class="btn sec sm" onclick="copiarWhatsAppActual()">💬 Copiar WhatsApp</button>
+            <button class="btn ok" onclick="guardarPropuesta()">💾 Guardar Propuesta</button>
+          </div>
+        </div>
+
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Dirección / Pared</th>
+                <th>Formato</th>
+                <th>Posición (Norma)</th>
+                <th style="min-width:240px">Nota para este punto (colocador)</th>
+                <th class="n">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="tbPropItems"></tbody>
+          </table>
+        </div>
+
+        <!-- AGREGAR PUNTO MANUALMENTE -->
+        <div class="add-panel">
+          <b style="font-size:13.5px;display:block;margin-bottom:8px">+ Agregar otro punto libre manualmente</b>
+          <div class="row" style="margin-bottom:0;align-items:end">
+            <div style="grid-column:span 1"><label>Filtrar por dirección o código</label><input id="addSearch" placeholder="Escribí calle o PAR-..." oninput="renderDisponiblesSelect()"></div>
+            <div style="grid-column:span 2"><label>Soporte disponible en estas fechas</label><select id="addSelect"></select></div>
+            <div><button class="btn" style="width:100%" onclick="agregarSoporteManual()">+ Agregar a la campaña</button></div>
+          </div>
+        </div>
+      </div>
     </div>
+
     <div class="card">
-      <h3>Campañas y Propuestas</h3>
-      <table><thead><tr><th>Campaña</th><th>Período</th><th class="n">Importe</th><th>Estado</th><th class="n">Acciones</th></tr></thead><tbody id="tbCampanas"></tbody></table>
+      <h3>Campañas y Propuestas Guardadas</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Campaña / Cliente</th><th>Período</th><th class="n">Puntos</th><th class="n">Importe</th><th>Estado</th><th class="n">Acciones y Salidas</th></tr></thead>
+          <tbody id="tbCampanas"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -145,7 +234,7 @@
       </div>
       <button class="btn" onclick="crearContrato()">Guardar Contrato y Generar Obligación</button>
     </div>
-    <div class="card">
+    <div class="card scroll">
       <h3>Contratos y Obligaciones Pendientes</h3>
       <table><thead><tr><th>ID</th><th>Propietario</th><th>Vigencia</th><th class="n">Canon Mensual</th><th>Estado</th><th class="n">Acción</th></tr></thead><tbody id="tbContratos"></tbody></table>
     </div>
@@ -165,7 +254,7 @@
       </div>
       <button class="btn" onclick="crearMovimiento()">Guardar Movimiento</button>
     </div>
-    <div class="card"><table><thead><tr><th>Fecha</th><th>Módulo</th><th>Cuenta</th><th>Concepto</th><th class="n">Importe ARS</th></tr></thead><tbody id="tbMovs"></tbody></table></div>
+    <div class="card scroll"><table><thead><tr><th>Fecha</th><th>Módulo</th><th>Cuenta</th><th>Concepto</th><th class="n">Importe ARS</th></tr></thead><tbody id="tbMovs"></tbody></table></div>
   </section>
 
   <!-- CONFIGURACIÓN -->
@@ -192,12 +281,16 @@
 <div id="toast" class="toast hide"></div>
 
 <script>
-let DB = null, map = null, markers = [], ultimaPropuesta = [];
+let DB = null, map = null, markers = [];
+let EDIT_CMP_ID = null;
+let PROP_ITEMS = []; // [{ soporte_id, nota_soporte }]
+
 const CFG = JSON.parse(localStorage.getItem('dv_mod01_cfg') || '{"url":"","token":"","email":"jcornejodubois@gmail.com"}');
 const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const money = n => '$ ' + Number(n || 0).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const fmtD = s => s ? s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4) : '—';
-function toast(m){ const t=$('toast'); t.textContent=m; t.classList.remove('hide'); setTimeout(()=>t.classList.add('hide'), 3500); }
+const fmtD = s => s ? String(s).slice(8,10)+'/'+String(s).slice(5,7)+'/'+String(s).slice(0,4) : '—';
+function toast(m){ const t=$('toast'); t.textContent=m; t.classList.remove('hide'); setTimeout(()=>t.classList.add('hide'), 3800); }
 
 function nav(id, el) {
   document.querySelectorAll('aside a').forEach(a => a.classList.remove('on'));
@@ -230,6 +323,59 @@ function saveCfg() {
   syncData();
 }
 
+/* ==================== HELPERS DE POSICIONES FÍSICAS ==================== */
+function getSoporteInfo(soporteId) {
+  const s = (DB.soportes || []).find(x => x.soporte_id === soporteId);
+  if (!s) return null;
+  const pared = (DB.paredes || []).find(p => p.pared_id === s.pared_id) || {};
+  const ubi = (DB.ubicaciones || []).find(u => u.ubicacion_id === pared.ubicacion_id) || {};
+  const spList = (DB.soporte_posiciones || []).filter(x => x.soporte_id === soporteId);
+  const posNums = spList.map(x => {
+    const pf = (DB.posiciones_fisicas || []).find(p => p.posicion_id === x.posicion_id);
+    return pf ? Number(pf.numero_posicion) : null;
+  }).filter(n => n !== null).sort((a, b) => a - b);
+
+  // Fallback si el código trae -S3 y no se encontró número
+  if (!posNums.length && s.codigo) {
+    const m = String(s.codigo).match(/-S(\d+)$/i);
+    if (m) posNums.push(Number(m[1]));
+  }
+  const posIds = spList.map(x => x.posicion_id);
+  const esHiper = s.formato_id === 'FMT-HIP';
+  const posTexto = esHiper
+    ? (posNums.length >= 2 ? `Posiciones ${posNums[0]} y ${posNums[1]} (HIPER)` : 'HIPER (2 posiciones)')
+    : (posNums.length ? `Posición N° ${posNums[0]}` : s.codigo);
+
+  return {
+    soporte: s,
+    pared,
+    ubi,
+    direccion: pared.nombre || ubi.direccion || '(Sin dirección)',
+    zona: ubi.barrio_zona || 'Salta',
+    codigoPared: pared.codigo || s.pared_id,
+    totalEnPared: Number(pared.cantidad_posiciones || 1),
+    formato: esHiper ? 'Hiperséxtuple' : 'Séxtuple',
+    esHiper,
+    posIds,
+    posNums,
+    posTexto
+  };
+}
+
+function getSoportesLibres(ini, fin, ignorarCampanaId) {
+  if (!DB || !ini || !fin) return [];
+  return (DB.soportes || []).filter(s => {
+    if (s.activo === false || s.activo === 'FALSE') return false;
+    const posIds = (DB.soporte_posiciones || []).filter(x => x.soporte_id === s.soporte_id).map(x => x.posicion_id);
+    const ocupado = (DB.reservas_posiciones || []).some(r => {
+      if (ignorarCampanaId && r.campana_id === ignorarCampanaId) return false;
+      return posIds.includes(r.posicion_id) && String(r.fecha_inicio) <= String(fin) && String(ini) <= String(r.fecha_fin);
+    });
+    return !ocupado;
+  });
+}
+
+/* ==================== RENDER PRINCIPAL ==================== */
 function renderAll() {
   if (!DB) return;
   const sxt = DB.soportes.filter(s => s.formato_id === 'FMT-SXT').length;
@@ -244,31 +390,49 @@ function renderAll() {
   $('kCmp').textContent = cmpConf;
   $('kNet').textContent = money(pnl.neto);
 
-  // Alertas contratos
   const hoy = new Date().toISOString().slice(0,10);
   const al = DB.contratos.filter(c => c.fecha_fin && ((new Date(c.fecha_fin) - new Date(hoy))/86400000) <= 90);
-  $('alertasBox').innerHTML = al.length ? al.map(c => `<div>• <b>${c.contrato_id}</b> vence el ${fmtD(c.fecha_fin)} (${c.estado})</div>`).join('') : 'Todos los contratos al día.';
+  $('alertasBox').innerHTML = al.length ? al.map(c => `<div>• <b>${esc(c.contrato_id)}</b> vence el ${fmtD(c.fecha_fin)} (${esc(c.estado)})</div>`).join('') : 'Todos los contratos al día.';
 
-  // Inventario
   const ubiById = Object.fromEntries(DB.ubicaciones.map(u => [u.ubicacion_id, u]));
-  $('tbParedes').innerHTML = DB.paredes.map(p => `<tr><td><b>${p.codigo}</b></td><td>${p.nombre}</td><td>${ubiById[p.ubicacion_id]?.barrio_zona || ''}</td><td class="n">${p.cantidad_posiciones}</td><td class="n">${p.calidad}/5</td></tr>`).join('') || '<tr><td colspan="5">Sin paredes cargadas.</td></tr>';
-  $('ctPar').innerHTML = DB.paredes.map(p => `<option value="${p.pared_id}">${p.codigo} · ${p.nombre}</option>`).join('');
+  $('tbParedes').innerHTML = DB.paredes.map(p => `<tr><td><b>${esc(p.codigo)}</b></td><td>${esc(p.nombre)}</td><td>${esc(ubiById[p.ubicacion_id]?.barrio_zona || '')}</td><td class="n">${p.cantidad_posiciones}</td><td class="n">${p.calidad}/5</td></tr>`).join('') || '<tr><td colspan="5">Sin paredes cargadas.</td></tr>';
+  $('ctPar').innerHTML = DB.paredes.map(p => `<option value="${esc(p.pared_id)}">${esc(p.codigo)} · ${esc(p.nombre)}</option>`).join('');
 
   // Campañas
-  $('tbCampanas').innerHTML = DB.campanas.map(c => `<tr><td><b>${c.nombre}</b></td><td>${fmtD(c.fecha_inicio)} → ${fmtD(c.fecha_fin)}</td><td class="n">${money(c.importe_comercial_ars)}</td><td><span class="b ${c.estado==='CONFIRMADA'?'ok':c.estado==='CANCELADA'?'neg':'warn'}">${c.estado}</span></td><td class="n">${c.estado==='PROPUESTA'?`<button class="btn sm ok" onclick="confirmarCmp('${c.campana_id}')">Confirmar</button>`:''} ${c.estado!=='CANCELADA'?`<button class="btn sm dng" onclick="cancelarCmp('${c.campana_id}')">Cancelar</button>`:''}</td></tr>`).join('') || '<tr><td colspan="5">Sin campañas.</td></tr>';
+  const cliById = Object.fromEntries((DB.clientes || []).map(c => [c.cliente_id, c.razon_social]));
+  $('tbCampanas').innerHTML = DB.campanas.slice().reverse().map(c => {
+    const pts = (DB.campana_soportes || []).filter(x => x.campana_id === c.campana_id).length;
+    const cli = cliById[c.cliente_id] || '';
+    return `<tr>
+      <td><b>${esc(c.nombre)}</b><div style="font-size:12px;color:var(--mut)">${esc(cli)}</div></td>
+      <td>${fmtD(c.fecha_inicio)} → ${fmtD(c.fecha_fin)}</td>
+      <td class="n"><b>${pts}</b></td>
+      <td class="n">${money(c.importe_comercial_ars)}</td>
+      <td><span class="b ${c.estado==='CONFIRMADA'?'ok':c.estado==='CANCELADA'?'neg':'warn'}">${esc(c.estado)}</span></td>
+      <td class="n" style="white-space:nowrap">
+        <button class="btn sm sec" title="Exportar Excel con direcciones" onclick="exportarExcelCampana('${esc(c.campana_id)}')">📊 Excel</button>
+        <button class="btn sm warn" title="Hoja de fijación para el colocador" onclick="imprimirOrdenCampana('${esc(c.campana_id)}')">🖨️ Colocador</button>
+        <button class="btn sm sec" title="Copiar para WhatsApp" onclick="copiarWhatsAppCampana('${esc(c.campana_id)}')">💬 WA</button>
+        ${c.estado==='PROPUESTA'?`<button class="btn sm sec" onclick="cargarCampanaEnEditor('${esc(c.campana_id)}')">✏️ Editar</button><button class="btn sm ok" onclick="confirmarCmp('${esc(c.campana_id)}')">Confirmar</button>`:''}
+        ${c.estado!=='CANCELADA'?`<button class="btn sm dng" onclick="cancelarCmp('${esc(c.campana_id)}')">Cancelar</button>`:''}
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6">Sin campañas guardadas todavía.</td></tr>';
 
   // Contratos
   const propById = Object.fromEntries(DB.propietarios.map(x => [x.propietario_id, x.nombre]));
   $('tbContratos').innerHTML = DB.contratos.map(c => {
     const ob = DB.obligaciones_contrato.find(o => o.contrato_id === c.contrato_id && Number(o.saldo_pendiente_ars) > 0);
-    return `<tr><td><b>${c.contrato_id}</b></td><td>${propById[c.propietario_id] || c.propietario_id}</td><td>${fmtD(c.fecha_inicio)} → ${fmtD(c.fecha_fin)}</td><td class="n">${money(c.canon_mensual_ars)}</td><td><span class="b ${c.estado==='VIGENTE'?'ok':'neg'}">${c.estado}</span></td><td class="n">${ob ? `<button class="btn sm" onclick="pagarOb('${ob.obligacion_id}', ${ob.saldo_pendiente_ars})">Pagar (${money(ob.saldo_pendiente_ars)})</button>` : '<span class="b ok">Al día</span>'}</td></tr>`;
+    return `<tr><td><b>${esc(c.contrato_id)}</b></td><td>${esc(propById[c.propietario_id] || c.propietario_id)}</td><td>${fmtD(c.fecha_inicio)} → ${fmtD(c.fecha_fin)}</td><td class="n">${money(c.canon_mensual_ars)}</td><td><span class="b ${c.estado==='VIGENTE'?'ok':'neg'}">${esc(c.estado)}</span></td><td class="n">${ob ? `<button class="btn sm" onclick="pagarOb('${esc(ob.obligacion_id)}', ${ob.saldo_pendiente_ars})">Pagar (${money(ob.saldo_pendiente_ars)})</button>` : '<span class="b ok">Al día</span>'}</td></tr>`;
   }).join('') || '<tr><td colspan="6">Sin contratos.</td></tr>';
 
-  // P&L y Movimientos
+  // P&L
   $('pnlKpis').innerHTML = `<div class="kpi"><span>Ingresos</span><b>${money(pnl.ing)}</b></div><div class="kpi"><span>Costos Directos</span><b>${money(pnl.cd)}</b></div><div class="kpi"><span>Resultado Bruto</span><b>${money(pnl.bruto)}</b></div><div class="kpi"><span>Gastos Operativos</span><b>${money(pnl.gop)}</b></div><div class="kpi"><span>Resultado Neto</span><b>${money(pnl.neto)}</b></div>`;
-  $('mCta').innerHTML = DB.plan_cuentas.map(c => `<option value="${c.cuenta_id}" data-g="${c.grupo_pnl}">${c.codigo} · ${c.nombre}</option>`).join('');
+  $('mCta').innerHTML = DB.plan_cuentas.map(c => `<option value="${esc(c.cuenta_id)}" data-g="${esc(c.grupo_pnl)}">${esc(c.codigo)} · ${esc(c.nombre)}</option>`).join('');
   const ctaById = Object.fromEntries(DB.plan_cuentas.map(c => [c.cuenta_id, c.nombre]));
-  $('tbMovs').innerHTML = DB.movimientos_economicos.slice().reverse().map(m => `<tr><td>${fmtD(m.fecha_devengamiento)}</td><td>${m.modulo_origen}</td><td>${ctaById[m.cuenta_id] || m.cuenta_id}</td><td>${m.concepto}</td><td class="n">${money(m.importe_ars)}</td></tr>`).join('') || '<tr><td colspan="5">Sin movimientos.</td></tr>';
+  $('tbMovs').innerHTML = DB.movimientos_economicos.slice().reverse().map(m => `<tr><td>${fmtD(m.fecha_devengamiento)}</td><td>${esc(m.modulo_origen)}</td><td>${esc(ctaById[m.cuenta_id] || m.cuenta_id)}</td><td>${esc(m.concepto)}</td><td class="n">${money(m.importe_ars)}</td></tr>`).join('') || '<tr><td colspan="5">Sin movimientos.</td></tr>';
+
+  if (!$('propEditor').classList.contains('hide')) renderPropEditor();
 }
 
 function calcPnL() {
@@ -282,6 +446,326 @@ function calcPnL() {
   return { ing, cd, bruto: ing - cd, gop, neto: ing - cd - gop - otr };
 }
 
+/* ==================== ARMADOR EDITABLE DE CAMPAÑAS ==================== */
+function limpiarEditorCampana() {
+  EDIT_CMP_ID = null; PROP_ITEMS = [];
+  $('cCli').value = ''; $('cNom').value = ''; $('cImp').value = ''; $('cNotaGen').value = '';
+  $('edBadge').classList.add('hide');
+  $('propEditor').classList.add('hide');
+}
+
+function abrirEditorManual() {
+  if (!DB) return toast('Primero conectá tu Google Sheet.');
+  if (!$('cIni').value || !$('cFin').value || $('cFin').value < $('cIni').value) return toast('Completá Fecha Inicio y Fecha Fin válidas primero.');
+  $('propEditor').classList.remove('hide');
+  renderPropEditor();
+}
+
+function armarPropuesta() {
+  if (!DB) return toast('Primero conectá tu Google Sheet.');
+  const ini = $('cIni').value, fin = $('cFin').value;
+  const reqS = Number($('cSxt').value || 0), reqH = Number($('cHip').value || 0);
+  if (!ini || !fin || fin < ini) return toast('Revisá las fechas de la campaña.');
+
+  const libres = getSoportesLibres(ini, fin, EDIT_CMP_ID);
+  const elegidos = [], posUsed = new Set(), paredCount = {};
+
+  function pick(fmt, qty) {
+    for (let k = 0; k < qty; k++) {
+      const cand = libres.filter(s => {
+        if (s.formato_id !== fmt) return false;
+        const pos = (DB.soporte_posiciones || []).filter(x => x.soporte_id === s.soporte_id).map(x => x.posicion_id);
+        return pos.every(pid => !posUsed.has(pid));
+      });
+      if (!cand.length) break;
+      // Prioridad #1: máxima variedad de paredes (1 por pared antes de repetir), luego calidad
+      cand.sort((a, b) => (paredCount[a.pared_id] || 0) - (paredCount[b.pared_id] || 0) || Number(b.calidad || 0) - Number(a.calidad || 0));
+      const p = cand[0];
+      elegidos.push(p);
+      paredCount[p.pared_id] = (paredCount[p.pared_id] || 0) + 1;
+      (DB.soporte_posiciones || []).filter(x => x.soporte_id === p.soporte_id).forEach(x => posUsed.add(x.posicion_id));
+    }
+  }
+  pick('FMT-HIP', reqH);
+  pick('FMT-SXT', reqS);
+
+  // Mantener notas previas si algún soporte ya estaba
+  const prevNotas = Object.fromEntries(PROP_ITEMS.map(i => [i.soporte_id, i.nota_soporte]));
+  PROP_ITEMS = elegidos.map(s => ({ soporte_id: s.soporte_id, nota_soporte: prevNotas[s.soporte_id] || '' }));
+
+  $('propEditor').classList.remove('hide');
+  renderPropEditor();
+  toast(`Propuesta base generada: ${PROP_ITEMS.length} puntos en ${Object.keys(paredCount).length} paredes. Ahora podés editarla a mano.`);
+}
+
+function cargarCampanaEnEditor(cmpId) {
+  const c = (DB.campanas || []).find(x => x.campana_id === cmpId);
+  if (!c) return;
+  const cli = (DB.clientes || []).find(x => x.cliente_id === c.cliente_id);
+  EDIT_CMP_ID = cmpId;
+  $('cCli').value = cli ? cli.razon_social : '';
+  $('cNom').value = c.nombre || '';
+  $('cImp').value = c.importe_comercial_ars || '';
+  $('cIni').value = c.fecha_inicio || '';
+  $('cFin').value = c.fecha_fin || '';
+  $('cNotaGen').value = c.notas_generales || '';
+  PROP_ITEMS = (DB.campana_soportes || []).filter(x => x.campana_id === cmpId).map(x => ({
+    soporte_id: x.soporte_id, nota_soporte: x.nota_soporte || ''
+  }));
+  $('edBadge').textContent = 'Editando ' + cmpId;
+  $('edBadge').classList.remove('hide');
+  $('propEditor').classList.remove('hide');
+  renderPropEditor();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderPropEditor() {
+  const infos = PROP_ITEMS.map((it, idx) => ({ idx, it, info: getSoporteInfo(it.soporte_id) })).filter(x => x.info);
+  const sxtC = infos.filter(x => !x.info.esHiper).length;
+  const hipC = infos.filter(x => x.info.esHiper).length;
+  const paredesUnicas = new Set(infos.map(x => x.info.pared.pared_id)).size;
+
+  $('propContadores').innerHTML = `<b>${infos.length} puntos</b> en <b>${paredesUnicas} paredes distintas</b> · Séxtuples: <b>${sxtC}</b> (pedidos: ${$('cSxt').value || 0}) · Hiperséxtuples: <b>${hipC}</b> (pedidos: ${$('cHip').value || 0})`;
+
+  $('tbPropItems').innerHTML = infos.map((x, i) => `
+    <tr>
+      <td style="color:var(--mut)">${i + 1}</td>
+      <td><b>${esc(x.info.direccion)}</b><div style="font-size:12px;color:var(--mut)">${esc(x.info.codigoPared)} · ${esc(x.info.zona)} (pared de ${x.info.totalEnPared})</div></td>
+      <td>${esc(x.info.formato)}</td>
+      <td><span class="b pos">${esc(x.info.posTexto)}</span></td>
+      <td><input value="${esc(x.it.nota_soporte)}" placeholder="Ej: Pared de chapa / escalera / motivo A..." oninput="PROP_ITEMS[${x.idx}].nota_soporte=this.value"></td>
+      <td class="n"><button class="btn sm dng" onclick="quitarSoporte(${x.idx})">✕</button></td>
+    </tr>
+  `).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--mut);padding:18px">Todavía no hay puntos. Tocá "Generar Propuesta Automática" o agregalos abajo a mano.</td></tr>';
+
+  renderDisponiblesSelect();
+}
+
+function quitarSoporte(idx) {
+  PROP_ITEMS.splice(idx, 1);
+  renderPropEditor();
+}
+
+function renderDisponiblesSelect() {
+  const ini = $('cIni').value, fin = $('cFin').value;
+  const q = ($('addSearch').value || '').trim().toLowerCase();
+  const posYaElegidas = new Set();
+  PROP_ITEMS.forEach(it => {
+    const info = getSoporteInfo(it.soporte_id);
+    if (info) info.posIds.forEach(pid => posYaElegidas.add(pid));
+  });
+
+  const libres = getSoportesLibres(ini, fin, EDIT_CMP_ID).map(s => getSoporteInfo(s.soporte_id)).filter(info => {
+    if (!info) return false;
+    if (info.posIds.some(pid => posYaElegidas.has(pid))) return false;
+    if (q && !(info.direccion.toLowerCase().includes(q) || info.codigoPared.toLowerCase().includes(q) || info.soporte.codigo.toLowerCase().includes(q))) return false;
+    return true;
+  }).sort((a, b) => a.direccion.localeCompare(b.direccion, 'es') || (a.posNums[0] || 0) - (b.posNums[0] || 0));
+
+  $('addSelect').innerHTML = libres.length
+    ? libres.map(info => `<option value="${esc(info.soporte.soporte_id)}">${esc(info.direccion)} — ${esc(info.posTexto)} [${esc(info.codigoPared)}]</option>`).join('')
+    : '<option value="">No hay más soportes libres con ese filtro</option>';
+}
+
+function agregarSoporteManual() {
+  const sid = $('addSelect').value;
+  if (!sid) return toast('No hay ningún soporte seleccionado.');
+  PROP_ITEMS.push({ soporte_id: sid, nota_soporte: '' });
+  renderPropEditor();
+  toast('Punto agregado a la campaña');
+}
+
+async function guardarPropuesta() {
+  if (!$('cCli').value.trim() || !$('cNom').value.trim()) return toast('Completá Cliente y Nombre de Campaña.');
+  if (!PROP_ITEMS.length) return toast('Agregá al menos 1 punto antes de guardar.');
+  try {
+    await api('guardarCampana', {
+      campana_id: EDIT_CMP_ID,
+      cliente_nombre: $('cCli').value.trim(),
+      nombre: $('cNom').value.trim(),
+      importe_comercial_ars: $('cImp').value,
+      fecha_inicio: $('cIni').value,
+      fecha_fin: $('cFin').value,
+      notas: $('cNotaGen').value.trim(),
+      soportes: PROP_ITEMS
+    });
+    limpiarEditorCampana();
+    toast('Propuesta y notas guardadas en Google Sheets');
+  } catch (e) { toast(e.message); }
+}
+
+/* ==================== SALIDAS: EXCEL, IMPRESIÓN COLOCADOR Y WHATSAPP ==================== */
+function getPayloadSalidaActual() {
+  return {
+    cliente: $('cCli').value.trim() || 'Sin cliente',
+    nombre: $('cNom').value.trim() || 'Campaña en armado',
+    fecha_inicio: $('cIni').value,
+    fecha_fin: $('cFin').value,
+    notas_generales: $('cNotaGen').value.trim(),
+    items: PROP_ITEMS.map(it => ({ ...it, info: getSoporteInfo(it.soporte_id) })).filter(x => x.info)
+  };
+}
+
+function getPayloadSalidaCampana(cmpId) {
+  const c = (DB.campanas || []).find(x => x.campana_id === cmpId);
+  if (!c) return null;
+  const cli = (DB.clientes || []).find(x => x.cliente_id === c.cliente_id);
+  const cs = (DB.campana_soportes || []).filter(x => x.campana_id === cmpId);
+  return {
+    cliente: cli ? cli.razon_social : 'Sin cliente',
+    nombre: c.nombre || cmpId,
+    fecha_inicio: c.fecha_inicio,
+    fecha_fin: c.fecha_fin,
+    notas_generales: c.notas_generales || '',
+    items: cs.map(x => ({ soporte_id: x.soporte_id, nota_soporte: x.nota_soporte || '', info: getSoporteInfo(x.soporte_id) })).filter(x => x.info)
+  };
+}
+
+function exportarExcelActual() { exportarExcelData(getPayloadSalidaActual()); }
+function exportarExcelCampana(cmpId) { const d = getPayloadSalidaCampana(cmpId); if (d) exportarExcelData(d); }
+
+function exportarExcelData(data) {
+  if (!data.items.length) return toast('No hay puntos cargados para exportar.');
+  const csvCell = v => { const s = String(v ?? ''); return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const rows = [
+    ['ORDEN DE CAMPAÑA Y DIRECCIONES — DOMINIO VISUAL SAS'],
+    ['Cliente', data.cliente, 'Campaña', data.nombre, 'Desde', fmtD(data.fecha_inicio), 'Hasta', fmtD(data.fecha_fin)],
+    ['NORMA DE NUMERACIÓN (DE FRENTE A LA PARED)', '1 = Más a la izquierda (izq -> der). Si están uno encima del otro: 1 = ABAJO, 2 = ARRIBA.'],
+    ['Nota General', data.notas_generales || '—'],
+    [],
+    ['#', 'Dirección / Ubicación', 'Zona / Barrio', 'Código Pared', 'Total Carteles en Pared', 'Formato', 'Posición Exacta (según Norma)', 'Código Soporte', 'Nota para el Colocador']
+  ];
+  const ordenados = data.items.slice().sort((a, b) => a.info.direccion.localeCompare(b.info.direccion, 'es') || (a.info.posNums[0] || 0) - (b.info.posNums[0] || 0));
+  ordenados.forEach((x, i) => {
+    rows.push([
+      i + 1, x.info.direccion, x.info.zona, x.info.codigoPared, x.info.totalEnPared,
+      x.info.formato, x.info.posTexto, x.info.soporte.codigo, x.nota_soporte || ''
+    ]);
+  });
+  const csv = '\ufeff' + rows.map(r => r.map(csvCell).join(';')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const slug = data.nombre.toLowerCase().replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'campana';
+  a.download = `direcciones-${slug}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('Excel descargado (listo para abrir en Microsoft Excel)');
+}
+
+function imprimirOrdenActual() { imprimirOrdenData(getPayloadSalidaActual()); }
+function imprimirOrdenCampana(cmpId) { const d = getPayloadSalidaCampana(cmpId); if (d) imprimirOrdenData(d); }
+
+function imprimirOrdenData(data) {
+  if (!data.items.length) return toast('No hay puntos para imprimir.');
+  // Agrupar por pared para que el colocador vea cada dirección una sola vez con sus posiciones
+  const byPared = new Map();
+  data.items.forEach(x => {
+    const pid = x.info.pared.pared_id || x.info.direccion;
+    if (!byPared.has(pid)) byPared.set(pid, { direccion: x.info.direccion, zona: x.info.zona, codigoPared: x.info.codigoPared, totalEnPared: x.info.totalEnPared, puntos: [] });
+    byPared.get(pid).puntos.push(x);
+  });
+  const paredes = [...byPared.values()].sort((a, b) => a.direccion.localeCompare(b.direccion, 'es'));
+
+  const filasHtml = paredes.map((p, idx) => {
+    p.puntos.sort((a, b) => (a.info.posNums[0] || 0) - (b.info.posNums[0] || 0));
+    const badges = p.puntos.map(x => `<span class="pos-pill">${esc(x.info.posTexto)}</span>`).join(' ');
+    const notas = p.puntos.filter(x => x.nota_soporte).map(x => `<div><b>${esc(x.info.posTexto)}:</b> ${esc(x.nota_soporte)}</div>`).join('');
+    return `<tr>
+      <td style="text-align:center;font-weight:700">${idx + 1}</td>
+      <td><div style="font-size:15px;font-weight:700">${esc(p.direccion)}</div><div style="font-size:12px;color:#475569">${esc(p.zona)} · Pared ${esc(p.codigoPared)} (tiene ${p.totalEnPared} espacios en total)</div></td>
+      <td>${badges}</td>
+      <td style="font-size:13px">${notas || '<span style="color:#94a3b8">—</span>'}</td>
+      <td style="text-align:center;white-space:nowrap"><span class="chk"></span> Pegado<br><span class="chk"></span> Foto</td>
+    </tr>`;
+  }).join('');
+
+  const w = window.open('', '_blank');
+  if (!w) return toast('Habilitá las ventanas emergentes para abrir la hoja de impresión.');
+  w.document.write(`<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><title>Orden de Fijación · ${esc(data.nombre)}</title>
+  <style>
+    body{font-family:Inter,Arial,sans-serif;color:#0f172a;margin:20px;line-height:1.4}
+    .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1240e0;padding-bottom:12px;margin-bottom:14px}
+    .hdr h1{margin:0;font-size:22px;color:#1240e0}
+    .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13.5px}
+    .meta span{display:block;font-size:11px;color:#64748b;text-transform:uppercase;font-weight:700}
+    .norma-box{border:2px solid #0f172a;border-radius:10px;padding:12px 14px;margin-bottom:16px;background:#fefce8;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .norma-box h3{margin:0 0 6px;font-size:15px}
+    .diags{display:flex;gap:12px}
+    .dcard{background:#fff;border:1px solid #94a3b8;border-radius:6px;padding:6px 10px;text-align:center}
+    .dcard small{display:block;font-size:10.5px;font-weight:700;margin-bottom:4px;color:#334155}
+    .g{display:inline-grid;gap:3px}
+    .c{width:28px;height:24px;border:2px solid #0f172a;background:#dbeafe;font-weight:800;font-size:13px;display:grid;place-items:center;border-radius:3px}
+    .nota-gen{background:#eff6ff;border-left:4px solid #1240e0;padding:10px 12px;margin-bottom:14px;font-size:13.5px}
+    table{width:100%;border-collapse:collapse;font-size:13.5px}
+    th{background:#0f172a;color:#fff;padding:8px;text-align:left;font-size:12px}
+    td{border:1px solid #cbd5e1;padding:10px 8px;vertical-align:top}
+    .pos-pill{display:inline-block;background:#1240e0;color:#fff;font-weight:700;padding:4px 10px;border-radius:6px;margin:2px;font-size:13px}
+    .chk{display:inline-block;width:14px;height:14px;border:2px solid #0f172a;vertical-align:-2px;margin-right:4px}
+    .no-print{margin-bottom:14px;text-align:right}
+    .pbtn{background:#1240e0;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer}
+    @media print{.no-print{display:none}body{margin:8mm}}
+  </style></head><body>
+  <div class="no-print"><button class="pbtn" onclick="window.print()">🖨️ Imprimir o Guardar como PDF</button></div>
+  <div class="hdr">
+    <div><h1>ORDEN DE FIJACIÓN / COLOCACIÓN</h1><div style="font-size:13px;color:#475569">Dominio Visual SAS · Salta</div></div>
+    <div style="text-align:right;font-size:13px"><b>Total a pegar:</b> ${data.items.length} carteles<br><b>Ubicaciones:</b> ${paredes.length} paredes</div>
+  </div>
+  <div class="meta">
+    <div><span>Cliente</span><b>${esc(data.cliente)}</b></div>
+    <div><span>Campaña</span><b>${esc(data.nombre)}</b></div>
+    <div><span>Fecha Inicio</span><b>${fmtD(data.fecha_inicio)}</b></div>
+    <div><span>Fecha Fin</span><b>${fmtD(data.fecha_fin)}</b></div>
+  </div>
+  ${data.notas_generales ? `<div class="nota-gen"><b>INDICACIONES GENERALES:</b> ${esc(data.notas_generales)}</div>` : ''}
+  <div class="norma-box">
+    <div style="flex:1;min-width:260px">
+      <h3>⚠️ CÓMO CONTAR LOS CARTELES (PARARSE SIEMPRE DE FRENTE A LA PARED)</h3>
+      <div style="font-size:13px">
+        1) <b>Uno al lado del otro:</b> el <b>N° 1</b> es siempre el de <b>MÁS A LA IZQUIERDA</b> y se cuenta hacia la derecha (1, 2, 3...).<br>
+        2) <b>Uno encima del otro:</b> el <b>N° 1</b> es el de <b>ABAJO</b> y el <b>N° 2</b> es el de <b>ARRIBA</b>.<br>
+        3) <b>Si hay varios pisos y columnas:</b> se cuenta primero la columna de la izquierda (de abajo hacia arriba) y luego la siguiente a la derecha.
+      </div>
+    </div>
+    <div class="diags">
+      <div class="dcard"><small>En fila (izq → der)</small><div class="g" style="grid-template-columns:repeat(3,28px)"><div class="c">1</div><div class="c">2</div><div class="c">3</div></div></div>
+      <div class="dcard"><small>Apilados</small><div class="g" style="grid-template-columns:28px"><div class="c">2</div><div class="c">1</div></div></div>
+      <div class="dcard"><small>Combinado</small><div class="g" style="grid-template-columns:repeat(2,28px)"><div class="c">2</div><div class="c">4</div><div class="c">1</div><div class="c">3</div></div></div>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th style="width:32px">#</th><th>Dirección / Ubicación</th><th style="width:210px">Qué espacio(s) pegar</th><th>Notas del punto</th><th style="width:95px">Control</th></tr></thead>
+    <tbody>${filasHtml}</tbody>
+  </table>
+  </body></html>`);
+  w.document.close();
+}
+
+function copiarWhatsAppActual() { copiarWhatsAppData(getPayloadSalidaActual()); }
+function copiarWhatsAppCampana(cmpId) { const d = getPayloadSalidaCampana(cmpId); if (d) copiarWhatsAppData(d); }
+
+function copiarWhatsAppData(data) {
+  if (!data.items.length) return toast('No hay puntos para copiar.');
+  const byPared = new Map();
+  data.items.forEach(x => {
+    const pid = x.info.pared.pared_id || x.info.direccion;
+    if (!byPared.has(pid)) byPared.set(pid, { direccion: x.info.direccion, puntos: [] });
+    byPared.get(pid).puntos.push(x);
+  });
+  let txt = `*ORDEN DE FIJACIÓN · DOMINIO VISUAL*\n`;
+  txt += `*Cliente:* ${data.cliente}\n*Campaña:* ${data.nombre}\n*Fechas:* ${fmtD(data.fecha_inicio)} al ${fmtD(data.fecha_fin)}\n*Total:* ${data.items.length} carteles\n`;
+  if (data.notas_generales) txt += `*Indicaciones:* ${data.notas_generales}\n`;
+  txt += `\n_Recordatorio numeración (de frente a la pared): 1 = más a la izquierda. Si están apilados: 1 = abajo, 2 = arriba._\n\n`;
+  let i = 1;
+  [...byPared.values()].sort((a,b) => a.direccion.localeCompare(b.direccion, 'es')).forEach(p => {
+    p.puntos.sort((a,b) => (a.info.posNums[0]||0)-(b.info.posNums[0]||0));
+    const posStr = p.puntos.map(x => x.info.posTexto).join(' + ');
+    txt += `${i++}. *${p.direccion}* → ${posStr}\n`;
+    p.puntos.forEach(x => { if (x.nota_soporte) txt += `   ↳ Nota (${x.info.posTexto}): ${x.nota_soporte}\n`; });
+  });
+  navigator.clipboard.writeText(txt).then(() => toast('Texto copiado para pegar en WhatsApp')).catch(() => prompt('Copiá este texto:', txt));
+}
+
+/* ==================== RESTO DE ACCIONES ==================== */
 function renderMap() {
   if (!map) {
     map = L.map('map').setView([-24.7821, -65.4232], 13);
@@ -298,7 +782,7 @@ function renderMap() {
   DB.paredes.forEach(p => {
     const u = ubiById[p.ubicacion_id];
     if (u && u.lat && u.lng) {
-      markers.push(L.marker([Number(u.lat), Number(u.lng)]).addTo(map).bindPopup(`<b>${p.codigo}</b><br>${p.nombre}<br>${p.cantidad_posiciones} posiciones`));
+      markers.push(L.marker([Number(u.lat), Number(u.lng)]).addTo(map).bindPopup(`<b>${esc(p.codigo)}</b><br>${esc(p.nombre)}<br>${p.cantidad_posiciones} posiciones`));
     }
   });
 }
@@ -307,38 +791,6 @@ async function crearPared() {
   try {
     await api('crearParedAgrupada', { codigo: $('pCod').value, direccion: $('pDir').value, barrio: $('pBar').value, cantidad: $('pCant').value, calidad: $('pCal').value, lat: $('pLat').value, lng: $('pLng').value, habilitarHiper: $('pHip').checked });
     toast('Pared y soportes creados');
-  } catch (e) { toast(e.message); }
-}
-
-function armarPropuesta() {
-  if (!DB) return;
-  const ini = $('cIni').value, fin = $('cFin').value, reqS = Number($('cSxt').value || 0), reqH = Number($('cHip').value || 0);
-  if (!ini || !fin || fin < ini) return toast('Revisá las fechas.');
-  const libres = DB.soportes.filter(s => {
-    const pos = DB.soporte_posiciones.filter(x => x.soporte_id === s.soporte_id).map(x => x.posicion_id);
-    return !DB.reservas_posiciones.some(r => pos.includes(r.posicion_id) && r.fecha_inicio <= fin && ini <= r.fecha_fin);
-  });
-  // Prioridad absoluta: diversidad de paredes
-  const elegidos = [], posUsed = new Set(), paredCount = {};
-  function pick(fmt, qty) {
-    for (let k = 0; k < qty; k++) {
-      const cand = libres.filter(s => s.formato_id === fmt && DB.soporte_posiciones.filter(x => x.soporte_id === s.soporte_id).every(x => !posUsed.has(x.posicion_id)));
-      if (!cand.length) break;
-      cand.sort((a, b) => (paredCount[a.pared_id] || 0) - (paredCount[b.pared_id] || 0) || Number(b.calidad) - Number(a.calidad));
-      const p = cand[0]; elegidos.push(p); paredCount[p.pared_id] = (paredCount[p.pared_id] || 0) + 1;
-      DB.soporte_posiciones.filter(x => x.soporte_id === p.soporte_id).forEach(x => posUsed.add(x.posicion_id));
-    }
-  }
-  pick('FMT-HIP', reqH); pick('FMT-SXT', reqS);
-  ultimaPropuesta = elegidos.map(s => s.soporte_id);
-  const box = $('propBox'); box.classList.remove('hide');
-  box.innerHTML = `<b>Propuesta generada:</b> ${elegidos.length} soportes en ${Object.keys(paredCount).length} paredes distintas.<br><small>${elegidos.map(s => s.codigo).join(', ')}</small><br><br><button class="btn ok" onclick="guardarPropuesta()">Guardar como Propuesta</button>`;
-}
-
-async function guardarPropuesta() {
-  try {
-    await api('guardarCampana', { cliente_nombre: $('cCli').value, nombre: $('cNom').value, importe_comercial_ars: $('cImp').value, fecha_inicio: $('cIni').value, fecha_fin: $('cFin').value, soporte_ids: ultimaPropuesta });
-    $('propBox').classList.add('hide'); toast('Propuesta guardada (no bloquea inventario hasta confirmar)');
   } catch (e) { toast(e.message); }
 }
 
